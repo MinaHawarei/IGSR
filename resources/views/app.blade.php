@@ -1,21 +1,34 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @class(['dark' => ($appearance ?? 'system') == 'dark'])>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        {{-- Inline script to detect system dark mode preference and apply it immediately --}}
+        {{-- Restore the saved theme before React renders to avoid flash --}}
         <script>
             (function() {
-                const appearance = '{{ $appearance ?? "system" }}';
+                const root = document.documentElement;
+                const storageKey = 'igsr-theme';
+                const legacyKey = 'appearance';
+                const isTheme = (value) => value === 'light' || value === 'dark';
+                let theme = 'light';
 
-                if (appearance === 'system') {
-                    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                try {
+                    const storedTheme = localStorage.getItem(storageKey);
+                    const legacyTheme = localStorage.getItem(legacyKey);
 
-                    if (prefersDark) {
-                        document.documentElement.classList.add('dark');
+                    if (isTheme(storedTheme)) {
+                        theme = storedTheme;
+                    } else if (isTheme(legacyTheme)) {
+                        theme = legacyTheme;
+                        localStorage.setItem(storageKey, theme);
                     }
+                } catch (error) {
+                    // Ignore storage failures and keep the default theme.
                 }
+
+                root.classList.toggle('dark', theme === 'dark');
+                root.style.colorScheme = theme;
             })();
         </script>
 
