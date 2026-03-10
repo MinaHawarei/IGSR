@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -59,5 +60,76 @@ class User extends Authenticatable
         return $this->belongsToMany(CourseOffering::class, 'course_offering_professors', 'professor_id', 'course_offering_id')
             ->withPivot('role')
             ->withTimestamps();
+    }
+
+    public function scopeSearchTerm(Builder $query, ?string $term): Builder
+    {
+        if (!$term) {
+            return $query;
+        }
+
+        return $query->where(function (Builder $searchQuery) use ($term): void {
+            $searchQuery->where('name', 'like', "%{$term}%")
+                ->orWhere('email', 'like', "%{$term}%")
+                ->orWhere('acadimic_email', 'like', "%{$term}%");
+        });
+    }
+
+    public function scopeFilterRole(Builder $query, ?string $roleName): Builder
+    {
+        if (!$roleName) {
+            return $query;
+        }
+
+        return $query->whereHas('roles', function (Builder $roleQuery) use ($roleName): void {
+            $roleQuery->where('name', $roleName);
+        });
+    }
+
+    public function scopeFilterCategory(Builder $query, ?string $category): Builder
+    {
+        if (!$category) {
+            return $query;
+        }
+
+        return $query->whereHas('roles', function (Builder $roleQuery) use ($category): void {
+            $roleQuery->where('name', $category);
+        });
+    }
+
+    public function scopeFilterDepartment(Builder $query, ?int $departmentId): Builder
+    {
+        if (!$departmentId) {
+            return $query;
+        }
+
+        return $query->where('department_id', $departmentId);
+    }
+
+    public function scopeFilterProgram(Builder $query, ?int $programId): Builder
+    {
+        if (!$programId) {
+            return $query;
+        }
+
+        return $query->where('program_id', $programId);
+    }
+
+    public function scopeFilterStatus(Builder $query, ?string $status): Builder
+    {
+        if (!$status) {
+            return $query;
+        }
+
+        return $query->where('status', $status);
+    }
+
+    public function scopeSortByOption(Builder $query, string $sort): Builder
+    {
+        return match ($sort) {
+            'oldest' => $query->orderBy('created_at'),
+            'name' => $query->orderBy('name'),
+            default => $query->orderByDesc('created_at'),
+        };
     }
 }

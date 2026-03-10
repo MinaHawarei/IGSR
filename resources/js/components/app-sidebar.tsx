@@ -1,6 +1,6 @@
-import { NavFooter } from '@/components/nav-footer';
-import { NavMain } from '@/components/nav-main';
-import { NavUser } from '@/components/nav-user';
+import { NavFooter } from '@/components/nav-footer'
+import { NavMain } from '@/components/nav-main'
+import { NavUser } from '@/components/nav-user'
 import {
     Sidebar,
     SidebarContent,
@@ -9,40 +9,54 @@ import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
-
-} from '@/components/ui/sidebar';
-import { dashboard } from '@/routes';
-import { type NavItem } from '@/types';
-import { Link } from '@inertiajs/react';
+} from '@/components/ui/sidebar'
+import { useCapabilities } from '@/hooks/use-permissions'
+import { dashboard } from '@/routes'
+import type { NavItem } from '@/types'
+import { Link } from '@inertiajs/react'
 import {
-  BookOpen,
-  Folder,
-  LayoutGrid,
-  GraduationCap,
-  Users,
-  FileText,
-  ClipboardList,
-  PenTool,
-  Video,
-   } from 'lucide-react';
-import { useCapabilities } from '@/hooks/use-permissions';
-import AppLogo from './app-logo';
+    BookOpen,
+    ClipboardList,
+    FileText,
+    Folder,
+    GraduationCap,
+    LayoutGrid,
+    PenTool,
+    ShieldCheck,
+    UserCog,
+    Users,
+    Video,
+} from 'lucide-react'
+import AppLogo from './app-logo'
 
-const staticItems: (NavItem & { perm?: string | null })[] = [
+type SidebarItem = NavItem & {
+    perm?: string | null
+    role?: string | string[] | null
+}
+
+const staticItems: SidebarItem[] = [
     { title: 'Dashboard', href: dashboard(), icon: LayoutGrid, perm: null },
     { title: 'Departments', href: '/departments', icon: Folder, perm: 'departments.view' },
     { title: 'Programs', href: '/programs', icon: GraduationCap, perm: 'programs.view' },
     { title: 'Courses', href: '/courses', icon: BookOpen, perm: 'courses.view' },
     { title: 'Courses Dashboard', href: '/courses-dashboard', icon: BookOpen, perm: 'courses.update' },
+    { title: 'User Management', href: '/admin/users', icon: UserCog, perm: 'users.view' },
+    {
+        title: 'Role Management',
+        href: '/admin/roles',
+        icon: ShieldCheck,
+        perm: 'roles.view',
+        role: 'superAdmin',
+    },
     { title: 'Semesters', href: '/semesters', icon: BookOpen, perm: 'semesters.view' },
-    { title: 'Enrollments', href: '/enrollments', icon: Users, perm: 'enrollments.view' },
+    { title: 'Enrollments', href: '/enrollments', icon: Users, perm: 'enrollment.view' },
     { title: 'Students', href: '/students', icon: Users, perm: 'students.view' },
-    { title: 'Grades', href: '/grades', icon: ClipboardList, perm: 'grades.view' },
+    { title: 'Grades', href: '/grades', icon: ClipboardList, perm: 'grading.view' },
     { title: 'Lessons', href: '/lessons', icon: FileText, perm: 'lessons.view' },
     { title: 'Assignments', href: '/assignments', icon: PenTool, perm: 'assignments.view' },
     { title: 'Exams', href: '/exams', icon: PenTool, perm: 'exams.view' },
     { title: 'Live Classes', href: '/live-classes', icon: Video, perm: 'live_classes.view' },
-];
+]
 
 const footerNavItems: NavItem[] = [
     {
@@ -55,26 +69,39 @@ const footerNavItems: NavItem[] = [
         href: 'https://laravel.com/docs/starter-kits#react',
         icon: BookOpen,
     },
-];
+]
 
 export function AppSidebar() {
-    const { permissions } = useCapabilities();
-    const hasCoursesDashboard =
-        staticItems.find(i => i.title === 'Courses Dashboard' && (!i.perm || permissions.includes(i.perm))) !== undefined;
+    const { permissions, roles } = useCapabilities()
 
+    const hasCoursesDashboard =
+        staticItems.find(
+            (item) =>
+                item.title === 'Courses Dashboard' &&
+                (!item.perm || permissions.includes(item.perm)),
+        ) !== undefined
 
     const mainNavItems: NavItem[] = staticItems
-         .filter(item => {
-            // فلترة حسب الصلاحيات
-            if (item.perm && !permissions.includes(item.perm)) return false;
+        .filter((item) => {
+            if (item.perm && !permissions.includes(item.perm)) {
+                return false
+            }
 
-            // 🔒 لو المستخدم عنده Dashboard → اخفي Courses
-            if (hasCoursesDashboard && item.title === 'Courses') return false;
+            if (item.role) {
+                const allowedRoles = Array.isArray(item.role) ? item.role : [item.role]
+                if (!allowedRoles.some((role) => roles.includes(role))) {
+                    return false
+                }
+            }
 
-            return true;
-            })
+            if (hasCoursesDashboard && item.title === 'Courses') {
+                return false
+            }
 
-        .map(({ perm: _perm, ...rest }) => rest);
+            return true
+        })
+        .map(({ perm: _perm, role: _role, ...item }) => item)
+
     return (
         <Sidebar collapsible="icon" variant="inset">
             <SidebarHeader>
@@ -98,5 +125,6 @@ export function AppSidebar() {
                 <NavUser />
             </SidebarFooter>
         </Sidebar>
-    );
+    )
 }
+

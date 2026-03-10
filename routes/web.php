@@ -16,6 +16,8 @@ use App\Http\Controllers\LiveClassController;
 use App\Http\Controllers\CourseDashboardController;
 use App\Http\Controllers\SemesterController;
 use App\Http\Controllers\CourseOfferingController;
+use App\Http\Controllers\Admin\UserManagementController;
+use App\Http\Controllers\Admin\RoleManagementController;
 
 Route::get('/', function () {
     return Inertia::render('welcome');
@@ -23,6 +25,18 @@ Route::get('/', function () {
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::prefix('admin')->name('admin.')->group(function () {
+        Route::resource('users', UserManagementController::class);
+        Route::put('users/{user}/roles', [UserManagementController::class, 'updateRoles'])
+            ->name('users.roles.update');
+
+        Route::middleware(['role:superAdmin'])->group(function () {
+            Route::resource('roles', RoleManagementController::class);
+            Route::put('roles/{role}/permissions', [RoleManagementController::class, 'updatePermissions'])
+                ->name('roles.permissions.update');
+        });
+    });
 
     // Admin structural modules
     Route::resource('departments', DepartmentController::class);

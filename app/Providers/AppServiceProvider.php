@@ -2,10 +2,12 @@
 
 namespace App\Providers;
 
+use App\Models\User;
 use Illuminate\Support\ServiceProvider;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Gate;
 use Spatie\Permission\PermissionRegistrar;
 
 class AppServiceProvider extends ServiceProvider
@@ -25,6 +27,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+
+        Gate::define('manage-role-permissions', function (User $user): bool {
+            return $user->hasRole('superAdmin');
+        });
+
+        Gate::define('manage-sensitive-roles', function (User $user): bool {
+            return $user->hasRole('superAdmin');
+        });
 
 
         Inertia::share([

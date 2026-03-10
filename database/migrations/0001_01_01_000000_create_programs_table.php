@@ -10,7 +10,10 @@ return new class extends Migration
     {
         Schema::create('programs', function (Blueprint $table) {
             $table->id();
+            $table->string('code')->unique();
             $table->string('name');
+            $table->string('name_ar');
+            $table->foreignId('department_id')->constrained()->cascadeOnDelete();
             $table->string('level');
             $table->text('description')->nullable();
             $table->timestamps();

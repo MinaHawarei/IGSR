@@ -15,8 +15,10 @@ return new class extends Migration
             $table->id();
             $table->string('code')->unique();
             $table->string('name');
+            $table->string('name_ar')->nullable();
             $table->text('description')->nullable();
             $table->integer('credits')->default(3);
+            $table->integer('expiry')->default(5);
 
             $table->foreignId('program_id')->constrained()->cascadeOnDelete();
 
