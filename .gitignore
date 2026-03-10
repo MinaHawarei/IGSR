@@ -20,9 +20,14 @@ Homestead.json
 Homestead.yaml
 npm-debug.log
 yarn-error.log
+PROJECT_STATUS_REPORT.md
 /auth.json
 /.fleet
 /.idea
 /.nova
 /.vscode
 /.zed
+/igsr
+*.sqlite
+*.sqlite3
+database/*.sqlite*

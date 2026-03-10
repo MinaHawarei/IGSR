@@ -7,19 +7,28 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Inertia\Inertia;
 use Spatie\Permission\PermissionRegistrar;
-
 use Illuminate\Routing\Controller as BaseController;
+use App\Models\Course;
+use App\Models\Enrollment;
+use App\Models\Assignment;
+use App\Models\Exam;
+use App\Models\CourseOffering;
+use App\Models\User;
 
 class DashboardController extends BaseController
 {
     public function __construct()
     {
-        $this->middleware(['auth']); // , 'verified'
+        $this->middleware(['auth']);
     }
 
     public function index(Request $request)
     {
         $user = $request->user();
+        $capabilities = $this->capabilitiesFor($user);
+
+        // Build stats based on role
+        $stats = $this->buildStats($user);
 
         return Inertia::render('dashboard', [
             'user' => [
@@ -27,41 +36,86 @@ class DashboardController extends BaseController
                 'name'      => $user->name,
                 'user_name' => $user->user_name,
             ],
-
+            'capabilities'         => $capabilities,
+            'totalCourses'         => $stats['totalCourses'],
+            'completedAssignments' => $stats['completedAssignments'],
+            'pendingExams'         => $stats['pendingExams'],
+            'upcomingSchedule'     => $stats['upcomingSchedule'],
+            'messagesCount'        => 0,
+            'notificationsCount'   => 0,
         ]);
     }
 
-    /**
-     * يحسب قدرات المستخدم ويكاشّيها لفترة قصيرة
-     */
+    private function buildStats($user): array
+    {
+        if ($user->hasRole(['superAdmin', 'admin'])) {
+            return [
+                'totalCourses'         => Course::count(),
+                'completedAssignments' => Assignment::where('due_date', '<', now())->count(),
+                'pendingExams'         => Exam::where('start_time', '>', now())->count(),
+                'upcomingSchedule'     => CourseOffering::where('status', 'open')->count() . ' active offerings',
+            ];
+        }
+
+        if ($user->hasRole('student')) {
+            $enrolledOfferingIds = $user->enrollments()
+                ->where('status', 'enrolled')
+                ->pluck('course_offering_id');
+
+            return [
+                'totalCourses'         => $enrolledOfferingIds->count(),
+                'completedAssignments' => Assignment::whereIn('course_offering_id', $enrolledOfferingIds)
+                    ->where('due_date', '<', now())->count(),
+                'pendingExams'         => Exam::whereIn('course_offering_id', $enrolledOfferingIds)
+                    ->where('start_time', '>', now())->count(),
+                'upcomingSchedule'     => $enrolledOfferingIds->count() . ' enrolled courses',
+            ];
+        }
+
+        // Professor / staff
+        if ($user->hasRole(['professor', 'teachingStaff'])) {
+            $teachingOfferingIds = $user->teachingOfferings()->pluck('course_offerings.id');
+
+            return [
+                'totalCourses'         => $teachingOfferingIds->count(),
+                'completedAssignments' => Assignment::whereIn('course_offering_id', $teachingOfferingIds)->count(),
+                'pendingExams'         => Exam::whereIn('course_offering_id', $teachingOfferingIds)
+                    ->where('start_time', '>', now())->count(),
+                'upcomingSchedule'     => $teachingOfferingIds->count() . ' teaching courses',
+            ];
+        }
+
+        return [
+            'totalCourses' => 0,
+            'completedAssignments' => 0,
+            'pendingExams' => 0,
+            'upcomingSchedule' => 'No upcoming events',
+        ];
+    }
+
     protected function capabilitiesFor($user): array
     {
         $cacheKey = "capabilities:{$user->id}";
 
         return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($user) {
-            // أدوار وأذونات كـ arrays جاهزة للـ Inertia/JS
-            $roles = $user->getRoleNames()->values()->all();                  // ["admin", "student", ...]
-            $permissions = $user->getAllPermissions()->pluck('name')->values()->all(); // ["courses.view", "grading.grade", ...]
+            $roles = $user->getRoleNames()->values()->all();
+            $permissions = $user->getAllPermissions()->pluck('name')->values()->all();
 
-            // حدّد أي Widgets تظهر
-            // (هنظبطها ونوسّعها لاحقًا حسب احتياجك الحقيقي)
-            $widgets = [
-                'admin.user_stats'        => $user->hasRole('admin') || $user->can('users.view'),
-                'professor.to_grade'      => $user->can('grading.grade'),
-                'student.my_enrollments'  => $user->can('enrollment.enroll'),
-                'common.live_classes'     => $user->can('live_classes.manage') || $user->hasRole('student'),
-            ];
+            $widgets = [];
 
-            // خُد المفاتيح اللي قيمتها true فقط
-            $widgets = array_keys(array_filter($widgets));
+            // Admin widgets
+            if ($user->hasRole(['superAdmin', 'admin'])) {
+                $widgets = ['departments', 'programs', 'courses', 'students', 'grades', 'enrollments'];
+            } elseif ($user->hasRole('professor') || $user->hasRole('teachingStaff')) {
+                $widgets = ['courses', 'grades', 'assignments'];
+            } elseif ($user->hasRole('student')) {
+                $widgets = ['courses', 'grades'];
+            }
 
             return compact('roles', 'permissions', 'widgets');
         });
     }
 
-    /**
-     * امسح كاش القدرات + كاش Spatie (نادِها بعد أي تغيير للأدوار/الصلاحيات).
-     */
     public static function clearCapabilitiesCacheFor(int $userId): void
     {
         Cache::forget("capabilities:{$userId}");

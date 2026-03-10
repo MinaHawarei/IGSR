@@ -24,26 +24,42 @@ Route::get('/', function () {
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
+    // Admin structural modules
     Route::resource('departments', DepartmentController::class);
     Route::resource('programs', ProgramController::class);
-    Route::resource('courses', StudentCourseController::class);
-    Route::resource('admin-courses', CourseController::class);
-    Route::resource('CourseOffering', CourseOfferingController::class);
     Route::resource('semesters', SemesterController::class);
-    Route::resource('enrollments', EnrollmentController::class);
-    Route::resource('grades', GradeController::class);
-    Route::resource('lessons', LessonController::class);
+
+    // Admin course management (definition)
+    Route::resource('admin-courses', CourseController::class);
+
+    // Admin course offerings management
+    Route::resource('CourseOffering', CourseOfferingController::class);
+
+    // Student-facing course browsing
+    Route::resource('courses', StudentCourseController::class)->only(['index', 'show']);
+
+    // Enrollment (students + admins)
+    Route::resource('enrollments', EnrollmentController::class)->except(['edit', 'update']);
+
+    // Grading (professors + admins)
+    Route::resource('grades', GradeController::class)->except(['destroy']);
+
+    // Assignments
     Route::resource('assignments', AssignmentController::class);
+
+    // Exams
     Route::resource('exams', ExamController::class);
+
+    // Lessons
+    Route::resource('lessons', LessonController::class);
+
+    // Live classes
     Route::resource('live-classes', LiveClassController::class);
 
-
+    // Course dashboard (nested view)
     Route::prefix('courses-dashboard')->name('coursesDashboard.')->group(function () {
-        Route::get('/', [CourseDashboardController::class, 'index'])->name('index'); // عرض الأقسام والبرامج
-        Route::get('/all/{program}/courses', [CourseController::class, 'index'])->name('all'); // عرض كل الكورسات
-        Route::get('/programs/{program}/active-courses', [CourseOfferingController::class, 'index'])->name('all'); // عرض كل الكورسات
-        Route::get('/programs/{program}/offerings', [CourseOfferingController::class, 'index'])->name('all'); // عرض كل الكورسات
-        Route::get('/active', [CourseDashboardController::class, 'activeCourses'])->name('active'); // عرض الكورسات المفعلة فقط
+        Route::get('/', [CourseDashboardController::class, 'index'])->name('index');
+        Route::get('/active', [CourseDashboardController::class, 'activeCourses'])->name('active');
     });
 });
 

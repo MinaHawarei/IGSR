@@ -13,6 +13,7 @@ class CourseOffering extends Model
         'enrolled_count',
         'status',
     ];
+
     protected $casts = [
         'capacity' => 'integer',
         'enrolled_count' => 'integer',
@@ -22,6 +23,7 @@ class CourseOffering extends Model
     {
         return $this->belongsTo(Course::class, 'course_id');
     }
+
     public function semester()
     {
         return $this->belongsTo(Semester::class, 'semester_id');
@@ -30,6 +32,28 @@ class CourseOffering extends Model
     public function enrollments()
     {
         return $this->hasMany(Enrollment::class);
+    }
+
+    public function professors()
+    {
+        return $this->belongsToMany(User::class, 'course_offering_professors', 'course_offering_id', 'professor_id')
+            ->withPivot('role')
+            ->withTimestamps();
+    }
+
+    public function assignments()
+    {
+        return $this->hasMany(Assignment::class);
+    }
+
+    public function exams()
+    {
+        return $this->hasMany(Exam::class);
+    }
+
+    public function lessons()
+    {
+        return $this->hasMany(CourseLesson::class);
     }
 
     public function scopeOpen($query)
@@ -42,11 +66,8 @@ class CourseOffering extends Model
         return $query->where('status', 'closed');
     }
 
-    // هل فيه أماكن فاضية؟
     public function hasSpace(): bool
     {
         return $this->enrolled_count < $this->capacity;
     }
-
-
 }

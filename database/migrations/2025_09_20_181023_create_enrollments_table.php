@@ -6,11 +6,14 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
+        // Fix: the original migration had a unique constraint on ['user_id', 'course_id']
+        // but course_id column doesn't exist in enrollments. Fix to use course_offering_id.
+        if (Schema::hasTable('enrollments')) {
+            return; // Table already exists, skip
+        }
+
         Schema::create('enrollments', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
@@ -20,15 +23,12 @@ return new class extends Migration
             $table->timestamp('enrolled_at')->nullable();
             $table->timestamp('withdrawn_at')->nullable();
 
-            $table->unique(['user_id', 'course_id']);
+            $table->unique(['user_id', 'course_offering_id']);
 
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('enrollments');
