@@ -21,7 +21,7 @@ export default function GradesShow() {
                 <div className="text-sm">Grade: {entity.grade}</div>
             </div>
             <div className="mt-4 flex gap-2">
-                <PermissionGate anyPermission="grades.edit">
+                <PermissionGate anyPermission="grading.grade">
                     <Link href={`/grades/${entity.id}/edit`} className="text-blue-600 hover:underline">Edit</Link>
                 </PermissionGate>
                 <Link href="/grades" className="text-blue-600 hover:underline">Back to list</Link>

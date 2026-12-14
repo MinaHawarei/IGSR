@@ -31,8 +31,8 @@ export default function coursesShow() {
 
     const breadcrumbs: BreadcrumbItem[] = [
         { title: 'Dashboard', href: '/dashboard' },
-        { title: 'courses', href: '/courses' },
-        { title: `Details ${course.name}`, href: `/courses/${course.id}` },
+        { title: 'courses', href: '/admin-courses' },
+        { title: `Details ${course.name}`, href: `/admin-courses/${course.id}` },
     ]
 
     // قائمة حقول البيانات مع الأيقونات
@@ -100,7 +100,7 @@ export default function coursesShow() {
                 <div className="mt-6 flex flex-wrap gap-4">
                     <PermissionGate anyPermission="courses.update">
                         <Link
-                            href={`/courses/${course.id}/edit`}
+                            href={`/admin-courses/${course.id}/edit`}
                             className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm
                                     text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500
                                     dark:focus:ring-offset-gray-900"
@@ -111,7 +111,7 @@ export default function coursesShow() {
                     </PermissionGate>
 
                     <Link
-                        href="/courses"
+                        href="/admin-courses"
                         className="inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 text-sm font-medium rounded-md
                                 text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600
                                 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-900"

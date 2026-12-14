@@ -30,7 +30,7 @@ export default function AssignmentsIndex() {
             <Head title="Assignments" />
             <div className="flex items-center justify-between mb-4">
                 <h1 className="text-xl font-semibold">Assignments</h1>
-                <PermissionGate anyPermission="assignments.create">
+                <PermissionGate anyPermission="assignments.manage">
                     <Link href="/assignments/create">
                         <Button>Add Assignment</Button>
                     </Link>
@@ -48,8 +48,8 @@ export default function AssignmentsIndex() {
                         onEdit={() => {}}
                         onDelete={() => {}}
                         viewPermission="assignments.view"
-                        editPermission="assignments.edit"
-                        deletePermission="assignments.delete"
+                        editPermission="assignments.manage"
+                        deletePermission="assignments.manage"
                     />
                 )}
             />

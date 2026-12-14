@@ -15,7 +15,7 @@ export default function EnrollmentsEdit() {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Edit Enrollment" />
-            <PermissionGate anyPermission="enrollments.edit">
+            <PermissionGate anyPermission="enrollment.manage">
                 <EntityModal
                     title="Edit Enrollment"
                     open={true}

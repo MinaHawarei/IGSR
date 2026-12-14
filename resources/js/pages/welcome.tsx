@@ -1,6 +1,6 @@
 import { dashboard, login, register } from '@/routes';
 import { type SharedData } from '@/types';
-import { useForm , Head, Link, usePage } from '@inertiajs/react';
+import { useForm, Head, Link, usePage } from '@inertiajs/react';
 import { useState } from "react";
 import { motion } from "framer-motion";
 
@@ -16,6 +16,7 @@ import AuthLayout from '@/layouts/auth-layout';
 import { request } from '@/routes/password';
 import { Form } from '@inertiajs/react';
 import { LoaderCircle } from 'lucide-react';
+import { route } from 'ziggy-js';
 
 interface LoginProps {
     status?: string;
@@ -72,226 +73,226 @@ export default function Welcome({ status, canResetPassword }: LoginProps) {
                 <div className="flex w-full items-center justify-center opacity-100 transition-opacity duration-750 lg:grow starting:opacity-0">
                     <main className="flex w-full max-w-[335px] flex-col-reverse lg:max-w-4xl lg:flex-row lg:min-h-[500px] lg:max-h-[500px]">
                         <div className="flex-1 rounded-br-lg rounded-bl-lg bg-white p-6 pb-12 text-[13px] leading-[20px] shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.16)] lg:rounded-tl-lg lg:rounded-br-none lg:p-20 dark:bg-[#161615] dark:text-[#EDEDEC] dark:shadow-[inset_0px_0px_0px_1px_#fffaed2d]">
-                              {!activeForm && (
-                        <div className="flex flex-col gap-4 animate-fade-in">
-                            <p className="text-lg font-medium text-center md:text-left">
-                                Welcome to the Institute of Graduate Studies & Research Portal
-                            </p>
-                            <div className="h-full justify-end mt-10 flex flex-col gap-4">
+                            {!activeForm && (
+                                <div className="flex flex-col gap-4 animate-fade-in">
+                                    <p className="text-lg font-medium text-center md:text-left">
+                                        Welcome to the Institute of Graduate Studies & Research Portal
+                                    </p>
+                                    <div className="h-full justify-end mt-10 flex flex-col gap-4">
 
-                                <p className="text-center md:text-left">
-                                    Please choose an option to proceed:
-                                </p>
+                                        <p className="text-center md:text-left">
+                                            Please choose an option to proceed:
+                                        </p>
 
-                                <div className="flex flex-col md:flex-row gap-4 justify-center md:justify-start">
-                                    <button
-                                        onClick={() => setActiveForm("login")}
-                                        className="inline-block rounded-sm border border-black bg-[#1b1b18] px-5 py-1.5 text-sm leading-normal text-white hover:border-black hover:bg-black dark:border-[#eeeeec] dark:bg-[#eeeeec] dark:text-[#1C1C1A] dark:hover:border-white dark:hover:bg-white"
-                                    >
-                                        Login
-                                    </button>
-                                    <button
-                                        onClick={() => setActiveForm("register")}
-                                        className="inline-block rounded-sm border border-black bg-[#1b1b18] px-5 py-1.5 text-sm leading-normal text-white hover:border-black hover:bg-black dark:border-[#eeeeec] dark:bg-[#eeeeec] dark:text-[#1C1C1A] dark:hover:border-white dark:hover:bg-white"
-                                    >
-                                        Register
-                                    </button>
-                                    <button
-                                        onClick={() => setActiveForm("trace")}
-                                        className="inline-block rounded-sm border border-black bg-[#1b1b18] px-5 py-1.5 text-sm leading-normal text-white hover:border-black hover:bg-black dark:border-[#eeeeec] dark:bg-[#eeeeec] dark:text-[#1C1C1A] dark:hover:border-white dark:hover:bg-white"
-                                    >
-                                        Trace
-                                    </button>
-                                </div>
+                                        <div className="flex flex-col md:flex-row gap-4 justify-center md:justify-start">
+                                            <button
+                                                onClick={() => setActiveForm("login")}
+                                                className="inline-block rounded-sm border border-black bg-[#1b1b18] px-5 py-1.5 text-sm leading-normal text-white hover:border-black hover:bg-black dark:border-[#eeeeec] dark:bg-[#eeeeec] dark:text-[#1C1C1A] dark:hover:border-white dark:hover:bg-white"
+                                            >
+                                                Login
+                                            </button>
+                                            <button
+                                                onClick={() => setActiveForm("register")}
+                                                className="inline-block rounded-sm border border-black bg-[#1b1b18] px-5 py-1.5 text-sm leading-normal text-white hover:border-black hover:bg-black dark:border-[#eeeeec] dark:bg-[#eeeeec] dark:text-[#1C1C1A] dark:hover:border-white dark:hover:bg-white"
+                                            >
+                                                Register
+                                            </button>
+                                            <button
+                                                onClick={() => setActiveForm("trace")}
+                                                className="inline-block rounded-sm border border-black bg-[#1b1b18] px-5 py-1.5 text-sm leading-normal text-white hover:border-black hover:bg-black dark:border-[#eeeeec] dark:bg-[#eeeeec] dark:text-[#1C1C1A] dark:hover:border-white dark:hover:bg-white"
+                                            >
+                                                Trace
+                                            </button>
+                                        </div>
 
-                            </div>
-
-                        </div>
-
-                    )}
-
-                    {activeForm === "login" && (
-
-
-                    <Form
-                        {...AuthenticatedSessionController.store.form()}
-                        resetOnSuccess={['password']}
-                        className="flex flex-col gap-6"
-                    >
-                        {({ processing, errors }) => (
-                            <>
-                                <div className="grid gap-6">
-                                    <h2 className="text-lg font-semibold">Log in</h2>
-
-                                    <div className="grid gap-2">
-                                        <Label htmlFor="user_name">Username</Label>
-                                        <Input
-                                            id="user_name"
-                                            type="text"
-                                            name="user_name"
-                                            required
-                                            autoFocus
-                                            tabIndex={1}
-                                            autoComplete="username"
-                                            placeholder="Enter your username"
-                                        />
-                                        <InputError message={errors.user_name} />
                                     </div>
 
-                                    <div className="grid gap-2">
-                                        <div className="flex items-center">
-                                            <Label htmlFor="password">Password</Label>
-                                            {canResetPassword && (
+                                </div>
+
+                            )}
+
+                            {activeForm === "login" && (
+
+
+                                <Form
+                                    {...AuthenticatedSessionController.store.form()}
+                                    resetOnSuccess={['password']}
+                                    className="flex flex-col gap-6"
+                                >
+                                    {({ processing, errors }) => (
+                                        <>
+                                            <div className="grid gap-6">
+                                                <h2 className="text-lg font-semibold">Log in</h2>
+
+                                                <div className="grid gap-2">
+                                                    <Label htmlFor="user_name">Username</Label>
+                                                    <Input
+                                                        id="user_name"
+                                                        type="text"
+                                                        name="user_name"
+                                                        required
+                                                        autoFocus
+                                                        tabIndex={1}
+                                                        autoComplete="username"
+                                                        placeholder="Enter your username"
+                                                    />
+                                                    <InputError message={errors.user_name} />
+                                                </div>
+
+                                                <div className="grid gap-2">
+                                                    <div className="flex items-center">
+                                                        <Label htmlFor="password">Password</Label>
+                                                        {canResetPassword && (
+                                                            <TextLink
+                                                                href={request()}
+                                                                className="ml-auto text-sm"
+                                                                tabIndex={5}
+                                                            >
+                                                                Forgot password?
+                                                            </TextLink>
+                                                        )}
+                                                    </div>
+                                                    <Input
+                                                        id="password"
+                                                        type="password"
+                                                        name="password"
+                                                        required
+                                                        tabIndex={2}
+                                                        autoComplete="current-password"
+                                                        placeholder="Password"
+                                                    />
+                                                    <InputError message={errors.password} />
+                                                </div>
+
+                                                <div className="flex items-center space-x-3">
+                                                    <Checkbox
+                                                        id="remember"
+                                                        name="remember"
+                                                        tabIndex={3}
+                                                    />
+                                                    <Label htmlFor="remember">Remember me</Label>
+                                                </div>
+
+                                                <Button
+                                                    type="submit"
+                                                    className="mt-4 w-full"
+                                                    tabIndex={4}
+                                                    disabled={processing}
+                                                    data-test="login-button"
+                                                >
+                                                    {processing && (
+                                                        <LoaderCircle className="h-4 w-4 animate-spin" />
+                                                    )}
+                                                    Log in
+                                                </Button>
+                                            </div>
+
+                                            <div className="text-center text-sm text-muted-foreground">
+                                                Don't remember your password ?{' '}
                                                 <TextLink
                                                     href={request()}
                                                     className="ml-auto text-sm"
                                                     tabIndex={5}
                                                 >
-                                                    Forgot password?
+                                                    Reset
                                                 </TextLink>
-                                            )}
-                                        </div>
-                                        <Input
-                                            id="password"
-                                            type="password"
-                                            name="password"
-                                            required
-                                            tabIndex={2}
-                                            autoComplete="current-password"
-                                            placeholder="Password"
-                                        />
-                                        <InputError message={errors.password} />
-                                    </div>
 
-                                    <div className="flex items-center space-x-3">
-                                        <Checkbox
-                                            id="remember"
-                                            name="remember"
-                                            tabIndex={3}
-                                        />
-                                        <Label htmlFor="remember">Remember me</Label>
-                                    </div>
+                                            </div>
 
-                                    <Button
-                                        type="submit"
-                                        className="mt-4 w-full"
-                                        tabIndex={4}
-                                        disabled={processing}
-                                        data-test="login-button"
-                                    >
-                                        {processing && (
-                                            <LoaderCircle className="h-4 w-4 animate-spin" />
-                                        )}
-                                        Log in
-                                    </Button>
-                                </div>
+                                            <button
+                                                type="button"
+                                                onClick={() => setActiveForm(null)}
+                                                className="mt-2 w-full text-sm text-gray-500"
+                                            >
+                                                Back
+                                            </button>
+                                        </>
+                                    )}
+                                </Form>
 
-                                <div className="text-center text-sm text-muted-foreground">
-                                    Don't remember your password ?{' '}
-                                    <TextLink
-                                            href={request()}
-                                            className="ml-auto text-sm"
-                                            tabIndex={5}
-                                        >
-                                            Reset
-                                    </TextLink>
 
-                                </div>
 
-                                <button
-                                    type="button"
-                                    onClick={() => setActiveForm(null)}
-                                    className="mt-2 w-full text-sm text-gray-500"
+                            )}
+
+                            {activeForm === "register" && (
+                                <Form
+                                    {...RegisteredUserController.store.form()}
+                                    resetOnSuccess={['password', 'password_confirmation']}
+                                    disableWhileProcessing
+                                    className="flex flex-col gap-6"
                                 >
-                                    Back
-                                </button>
-                            </>
-                        )}
-                    </Form>
+                                    {({ processing, errors }) => (
+                                        <>
+                                            <h2 className="text-lg font-semibold">Register</h2>
 
+                                            <div className="grid gap-6">
 
+                                                <div className="grid gap-2">
+                                                    <Input
+                                                        id="email"
+                                                        type="email"
+                                                        required
+                                                        tabIndex={2}
+                                                        autoComplete="email"
+                                                        name="email"
+                                                        placeholder="Email"
+                                                    />
+                                                    <InputError message={errors.email} />
+                                                </div>
+                                                <div className="grid gap-2">
+                                                    <Input
+                                                        id="user_name"
+                                                        type="user_name"
+                                                        required
+                                                        tabIndex={2}
+                                                        autoComplete="user_name"
+                                                        name="user_name"
+                                                        placeholder="Student ID"
+                                                    />
+                                                    <InputError message={errors.email} />
+                                                </div>
 
-                    )}
+                                                <div className="grid gap-2">
+                                                    <Input
+                                                        id="password"
+                                                        type="password"
+                                                        required
+                                                        tabIndex={3}
+                                                        autoComplete="new-password"
+                                                        name="password"
+                                                        placeholder="Password"
+                                                    />
+                                                    <InputError message={errors.password} />
+                                                </div>
 
-                    {activeForm === "register" && (
-                       <Form
-                            {...RegisteredUserController.store.form()}
-                            resetOnSuccess={['password', 'password_confirmation']}
-                            disableWhileProcessing
-                            className="flex flex-col gap-6"
-                        >
-                            {({ processing, errors }) => (
-                                <>
-                                <h2 className="text-lg font-semibold">Register</h2>
+                                                <div className="grid gap-2">
+                                                    <Input
+                                                        id="password_confirmation"
+                                                        type="password"
+                                                        required
+                                                        tabIndex={4}
+                                                        autoComplete="new-password"
+                                                        name="password_confirmation"
+                                                        placeholder="Confirm password"
+                                                    />
+                                                    <InputError
+                                                        message={errors.password_confirmation}
+                                                    />
+                                                </div>
 
-                                    <div className="grid gap-6">
-
-                                        <div className="grid gap-2">
-                                            <Input
-                                                id="email"
-                                                type="email"
-                                                required
-                                                tabIndex={2}
-                                                autoComplete="email"
-                                                name="email"
-                                                placeholder="Email"
-                                            />
-                                            <InputError message={errors.email} />
-                                        </div>
-                                        <div className="grid gap-2">
-                                            <Input
-                                                id="user_name"
-                                                type="user_name"
-                                                required
-                                                tabIndex={2}
-                                                autoComplete="user_name"
-                                                name="user_name"
-                                                placeholder="Student ID"
-                                            />
-                                            <InputError message={errors.email} />
-                                        </div>
-
-                                        <div className="grid gap-2">
-                                            <Input
-                                                id="password"
-                                                type="password"
-                                                required
-                                                tabIndex={3}
-                                                autoComplete="new-password"
-                                                name="password"
-                                                placeholder="Password"
-                                            />
-                                            <InputError message={errors.password} />
-                                        </div>
-
-                                        <div className="grid gap-2">
-                                            <Input
-                                                id="password_confirmation"
-                                                type="password"
-                                                required
-                                                tabIndex={4}
-                                                autoComplete="new-password"
-                                                name="password_confirmation"
-                                                placeholder="Confirm password"
-                                            />
-                                            <InputError
-                                                message={errors.password_confirmation}
-                                            />
-                                        </div>
-
-                                        <Button
-                                            type="submit"
-                                            className="mt-2 w-full"
-                                            tabIndex={5}
-                                            data-test="register-user-button"
-                                        >
-                                            {processing && (
-                                                <LoaderCircle className="h-4 w-4 animate-spin" />
-                                            )}
-                                            Active account
-                                        </Button>
-                                    </div>
-                                    <button
+                                                <Button
+                                                    type="submit"
+                                                    className="mt-2 w-full"
+                                                    tabIndex={5}
+                                                    data-test="register-user-button"
+                                                >
+                                                    {processing && (
+                                                        <LoaderCircle className="h-4 w-4 animate-spin" />
+                                                    )}
+                                                    Active account
+                                                </Button>
+                                            </div>
+                                            <button
                                                 type="button"
                                                 onClick={() => setActiveForm(null)}
                                                 className="mt-2 w-full text-sm text-gray-500"
@@ -300,49 +301,49 @@ export default function Welcome({ status, canResetPassword }: LoginProps) {
                                             </button>
 
 
-                                </>
+                                        </>
+                                    )}
+                                </Form>
                             )}
-                        </Form>
-                    )}
 
-                    {activeForm === "trace" && (
-                        <form
-                            onSubmit={(e) => {
-                                e.preventDefault();
-                                traceForm.post(route("trace"));
-                            }}
-                            className="animate-slide-down"
-                        >
-                            <h2 className="mb-4 text-lg font-semibold">Trace Request</h2>
-                            <input
-                                type="text"
-                                placeholder="File Number"
-                                value={traceForm.data.file_no}
-                                onChange={(e) => traceForm.setData("file_no", e.target.value)}
-                                className="mb-3 w-full rounded border px-3 py-2"
-                            />
-                            <input
-                                type="text"
-                                placeholder="Enter National ID"
-                                value={traceForm.data.national_id}
-                                onChange={(e) => traceForm.setData("national_id", e.target.value)}
-                                className="mb-3 w-full rounded border px-3 py-2"
-                            />
-                            <button
-                                type="submit"
-                                className="w-full rounded bg-orange-600 px-4 py-2 text-white"
-                            >
-                                Trace
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => setActiveForm(null)}
-                                className="mt-2 w-full text-sm text-gray-500"
-                            >
-                                Back
-                            </button>
-                        </form>
-                    )}
+                            {activeForm === "trace" && (
+                                <form
+                                    onSubmit={(e) => {
+                                        e.preventDefault();
+                                        traceForm.post(route("trace"));
+                                    }}
+                                    className="animate-slide-down"
+                                >
+                                    <h2 className="mb-4 text-lg font-semibold">Trace Request</h2>
+                                    <input
+                                        type="text"
+                                        placeholder="File Number"
+                                        value={traceForm.data.file_no}
+                                        onChange={(e) => traceForm.setData("file_no", e.target.value)}
+                                        className="mb-3 w-full rounded border px-3 py-2"
+                                    />
+                                    <input
+                                        type="text"
+                                        placeholder="Enter National ID"
+                                        value={traceForm.data.national_id}
+                                        onChange={(e) => traceForm.setData("national_id", e.target.value)}
+                                        className="mb-3 w-full rounded border px-3 py-2"
+                                    />
+                                    <button
+                                        type="submit"
+                                        className="w-full rounded bg-orange-600 px-4 py-2 text-white"
+                                    >
+                                        Trace
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setActiveForm(null)}
+                                        className="mt-2 w-full text-sm text-gray-500"
+                                    >
+                                        Back
+                                    </button>
+                                </form>
+                            )}
 
 
                         </div>
@@ -382,7 +383,7 @@ export default function Welcome({ status, canResetPassword }: LoginProps) {
                                 >
                                     معهد الدراسات العليا والبحوث
                                 </motion.p>
-                                 <motion.p
+                                <motion.p
                                     initial={{ opacity: 0, y: 20 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ delay: 1.2, duration: 0.8 }}
@@ -403,7 +404,7 @@ export default function Welcome({ status, canResetPassword }: LoginProps) {
                 <div className="hidden h-14.5 lg:block"></div>
 
             </div>
-           <p className="text-center text-sm text-gray-700 dark:text-gray-200">
+            <p className="text-center text-sm text-gray-700 dark:text-gray-200">
                 Copyright © 2025 Mina Hawarei
             </p>
         </>

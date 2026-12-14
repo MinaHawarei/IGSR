@@ -15,7 +15,7 @@ export default function GradesEdit() {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Edit Grade" />
-            <PermissionGate anyPermission="grades.edit">
+            <PermissionGate anyPermission="grading.grade">
                 <EntityModal
                     title="Edit Grade"
                     open={true}

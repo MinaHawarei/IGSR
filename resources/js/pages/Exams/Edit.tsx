@@ -15,7 +15,7 @@ export default function ExamsEdit() {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Edit Exam" />
-            <PermissionGate anyPermission="exams.edit">
+            <PermissionGate anyPermission="exams.manage">
                 <EntityModal
                     title="Edit Exam"
                     open={true}

@@ -14,7 +14,7 @@ export default function EnrollmentsCreate() {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Create Enrollment" />
-            <PermissionGate anyPermission="enrollments.create">
+            <PermissionGate anyPermission="enrollment.enroll">
                 <EntityModal
                     title="Create Enrollment"
                     open={true}

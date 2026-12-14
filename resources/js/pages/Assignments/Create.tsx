@@ -14,7 +14,7 @@ export default function AssignmentsCreate() {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Create Assignment" />
-            <PermissionGate anyPermission="assignments.create">
+            <PermissionGate anyPermission="assignments.manage">
                 <EntityModal
                     title="Create Assignment"
                     open={true}

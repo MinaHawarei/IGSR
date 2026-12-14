@@ -1,5 +1,5 @@
 import AppLayout from '@/layouts/app-layout'
-import { Head, Link } from '@inertiajs/react'
+import { Head, Link, router } from '@inertiajs/react'
 import type { BreadcrumbItem } from '@/types'
 import { DataTable, type Column } from '@/components/data/data-table'
 import ActionButtons from '@/components/actions/action-buttons'
@@ -29,7 +29,7 @@ export default function EnrollmentsIndex() {
             <Head title="Enrollments" />
             <div className="flex items-center justify-between mb-4">
                 <h1 className="text-xl font-semibold">Enrollments</h1>
-                <PermissionGate anyPermission="enrollments.create">
+                <PermissionGate anyPermission="enrollment.enroll">
                     <Link href="/enrollments/create">
                         <Button>Add Enrollment</Button>
                     </Link>
@@ -43,12 +43,14 @@ export default function EnrollmentsIndex() {
                 total={rows.length}
                 actions={(row) => (
                     <ActionButtons
-                        onView={() => {}}
-                        onEdit={() => {}}
-                        onDelete={() => {}}
-                        viewPermission="enrollments.view"
-                        editPermission="enrollments.edit"
-                        deletePermission="enrollments.delete"
+                        onView={() => router.visit(`/enrollments/${row.id}`)}
+                        onDelete={() => {
+                            if (confirm('Are you sure you want to withdraw this enrollment?')) {
+                                router.delete(`/enrollments/${row.id}`)
+                            }
+                        }}
+                        viewPermission={['enrollment.view', 'enrollment.enroll']}
+                        deletePermission={['enrollment.drop', 'enrollment.manage']}
                     />
                 )}
             />

@@ -20,7 +20,7 @@ export default function ExamsShow() {
                 <div className="text-sm">Date: {entity.date}</div>
             </div>
             <div className="mt-4 flex gap-2">
-                <PermissionGate anyPermission="exams.edit">
+                <PermissionGate anyPermission="exams.manage">
                     <Link href={`/exams/${entity.id}/edit`} className="text-blue-600 hover:underline">Edit</Link>
                 </PermissionGate>
                 <Link href="/exams" className="text-blue-600 hover:underline">Back to list</Link>

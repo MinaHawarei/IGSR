@@ -20,7 +20,7 @@ export default function AssignmentsShow() {
                 <div className="text-sm">Due Date: {entity.due_date}</div>
             </div>
             <div className="mt-4 flex gap-2">
-                <PermissionGate anyPermission="assignments.edit">
+                <PermissionGate anyPermission="assignments.manage">
                     <Link href={`/assignments/${entity.id}/edit`} className="text-blue-600 hover:underline">Edit</Link>
                 </PermissionGate>
                 <Link href="/assignments" className="text-blue-600 hover:underline">Back to list</Link>

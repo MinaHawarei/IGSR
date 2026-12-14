@@ -31,7 +31,7 @@ export default function GradesIndex() {
             <Head title="Grades" />
             <div className="flex items-center justify-between mb-4">
                 <h1 className="text-xl font-semibold">Grades</h1>
-                <PermissionGate anyPermission="grades.create">
+                <PermissionGate anyPermission="grading.grade">
                     <Link href="/grades/create">
                         <Button>Add Grade</Button>
                     </Link>
@@ -48,9 +48,9 @@ export default function GradesIndex() {
                         onView={() => {}}
                         onEdit={() => {}}
                         onDelete={() => {}}
-                        viewPermission="grades.view"
-                        editPermission="grades.edit"
-                        deletePermission="grades.delete"
+                        viewPermission="grading.view"
+                        editPermission="grading.grade"
+                        deletePermission="grading.grade"
                     />
                 )}
             />

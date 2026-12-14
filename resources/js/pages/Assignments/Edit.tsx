@@ -15,7 +15,7 @@ export default function AssignmentsEdit() {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Edit Assignment" />
-            <PermissionGate anyPermission="assignments.edit">
+            <PermissionGate anyPermission="assignments.manage">
                 <EntityModal
                     title="Edit Assignment"
                     open={true}

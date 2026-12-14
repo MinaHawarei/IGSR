@@ -34,8 +34,8 @@ export default function CoursesEdit() {
 
     const breadcrumbs: BreadcrumbItem[] = [
         { title: 'Dashboard', href: '/dashboard' },
-        { title: 'Courses', href: '/courses' },
-        { title: `Edit ${course.name}`, href: `/courses/${course.id}/edit` },
+        { title: 'Courses', href: '/admin-courses' },
+        { title: `Edit ${course.name}`, href: `/admin-courses/${course.id}/edit` },
     ]
 
     const { data, setData, put, processing, errors } = useForm({
@@ -50,7 +50,7 @@ export default function CoursesEdit() {
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault()
-        put(`/courses/${course.id}`, {
+        put(`/admin-courses/${course.id}`, {
             preserveScroll: true,
         })
     }
@@ -174,7 +174,7 @@ export default function CoursesEdit() {
                         {/* Buttons */}
                         <div className="flex justify-end gap-3 pt-4">
                             <Link
-                                href="/courses"
+                                href="/admin-courses"
                                 className="px-4 py-2 border rounded-md text-gray-600 hover:bg-gray-100"
                             >
                                 Cancel

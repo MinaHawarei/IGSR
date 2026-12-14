@@ -83,6 +83,11 @@ class CourseDashboardController extends Controller
         ]);
     }
 
+    public function activeCourses()
+    {
+        return $this->index();
+    }
+
 
     public function create()
     {

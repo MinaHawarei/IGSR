@@ -20,7 +20,7 @@ type courses = {
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Dashboard', href: '/dashboard' },
-    { title: 'courses', href: '/courses' },
+    { title: 'courses', href: '/admin-courses' },
 ]
 
 const columns: Column<courses>[] = [
@@ -57,7 +57,7 @@ export default function coursesIndex() {
             <div className="flex items-center justify-between mb-4">
                 <h1 className="text-xl font-semibold">courses</h1>
                 <PermissionGate anyPermission="courses.create">
-                    <Link href="/courses/create">
+                    <Link href="/admin-courses/create">
                         <Button>Add course</Button>
                     </Link>
                 </PermissionGate>
@@ -71,11 +71,11 @@ export default function coursesIndex() {
                 total={courses.length}
                 actions={(row) => (
                     <ActionButtons
-                        onView={() => router.visit(`/courses/${row.id}`)}
-                        onEdit={() => router.visit(`/courses/${row.id}/edit`)}
+                        onView={() => router.visit(`/admin-courses/${row.id}`)}
+                        onEdit={() => router.visit(`/admin-courses/${row.id}/edit`)}
                         onDelete={() =>
                             confirm('Are you sure you want to delete this course?') &&
-                            router.delete(`/courses/${row.id}`)
+                            router.delete(`/admin-courses/${row.id}`)
                         }
                         viewPermission="courses.view"
                         editPermission="courses.update"
@@ -86,5 +86,4 @@ export default function coursesIndex() {
         </AppLayout>
     )
 }
-
 

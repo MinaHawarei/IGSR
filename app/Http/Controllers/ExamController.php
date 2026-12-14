@@ -84,7 +84,19 @@ class ExamController extends Controller
 
     public function show($id)
     {
+        $user = request()->user();
         $exam = Exam::with(['courseOffering.course', 'questions'])->findOrFail($id);
+
+        if ($user?->hasRole('student')) {
+            $canAccess = $user->enrollments()
+                ->where('course_offering_id', $exam->course_offering_id)
+                ->whereIn('status', ['enrolled', 'passed', 'failed'])
+                ->exists();
+
+            if (! $canAccess) {
+                abort(403, 'Unauthorized');
+            }
+        }
 
         return Inertia::render('Exams/Show', [
             'exam' => [

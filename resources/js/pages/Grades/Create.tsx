@@ -14,7 +14,7 @@ export default function GradesCreate() {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Add Grade" />
-            <PermissionGate anyPermission="grades.create">
+            <PermissionGate anyPermission="grading.grade">
                 <EntityModal
                     title="Add Grade"
                     open={true}

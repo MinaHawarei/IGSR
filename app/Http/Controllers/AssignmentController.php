@@ -88,7 +88,19 @@ class AssignmentController extends Controller
 
     public function show($id, Request $request)
     {
+        $user = $request->user();
         $assignment = Assignment::with(['courseOffering.course', 'submissions.user'])->findOrFail($id);
+
+        if ($user->hasRole('student')) {
+            $canAccess = $user->enrollments()
+                ->where('course_offering_id', $assignment->course_offering_id)
+                ->whereIn('status', ['enrolled', 'passed', 'failed'])
+                ->exists();
+
+            if (! $canAccess) {
+                abort(403, 'Unauthorized');
+            }
+        }
 
         return Inertia::render('Assignments/Show', [
             'assignment' => [

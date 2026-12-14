@@ -14,7 +14,7 @@ export default function ExamsCreate() {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Create Exam" />
-            <PermissionGate anyPermission="exams.create">
+            <PermissionGate anyPermission="exams.manage">
                 <EntityModal
                     title="Create Exam"
                     open={true}

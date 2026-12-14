@@ -10,8 +10,8 @@ type program = { id: number; name: string }
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Dashboard', href: '/dashboard' },
-    { title: 'Courses', href: '/courses' },
-    { title: 'Create', href: '/courses/create' },
+    { title: 'Courses', href: '/admin-courses' },
+    { title: 'Create', href: '/admin-courses/create' },
 ]
 
 export default function coursesCreate() {
@@ -29,7 +29,7 @@ export default function coursesCreate() {
 
     function handleSubmit(e: React.FormEvent) {
         e.preventDefault()
-        post('/courses', { preserveScroll: true })
+        post('/admin-courses', { preserveScroll: true })
     }
 
     return (
@@ -160,7 +160,7 @@ export default function coursesCreate() {
                         {/* Buttons */}
                         <div className="flex justify-end gap-3 pt-4">
                             <Link
-                                href="/courses"
+                                href="/admin-courses"
                                 className="px-4 py-2 border rounded-md text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800"
                             >
                                 Cancel

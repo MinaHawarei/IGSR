@@ -136,7 +136,7 @@ export default function CoursesDashboard({ departments = [] }: CoursesDashboardP
 
         {/* All Courses */}
       <div
-        onClick={() => router.visit(`/courses-dashboard/all/${selectedProgram.id}/courses`)}
+        onClick={() => router.visit('/admin-courses')}
         className="group p-6 bg-blue-100 dark:bg-blue-900 rounded-2xl shadow-md hover:shadow-lg cursor-pointer transition transform hover:-translate-y-1 hover:bg-blue-200 dark:hover:bg-blue-800"
       >
         <h3 className="text-lg font-semibold text-blue-800 dark:text-blue-200 mb-2">
@@ -150,7 +150,7 @@ export default function CoursesDashboard({ departments = [] }: CoursesDashboardP
 
       {/* Active Courses */}
       <div
-        onClick={() => router.visit(`/programs/${selectedProgram.id}/active-courses`)}
+        onClick={() => router.visit('/courses-dashboard/active')}
         className="group p-6 bg-green-100 dark:bg-green-900 rounded-2xl shadow-md hover:shadow-lg cursor-pointer transition transform hover:-translate-y-1 hover:bg-green-200 dark:hover:bg-green-800"
       >
         <h3 className="text-lg font-semibold text-green-800 dark:text-green-200 mb-2">
@@ -179,7 +179,7 @@ export default function CoursesDashboard({ departments = [] }: CoursesDashboardP
 
       {/* Enrollments */}
       <div
-        onClick={() => router.visit(`/programs/${selectedProgram.id}/enrollments`)}
+        onClick={() => router.visit('/enrollments')}
         className="group p-6 bg-amber-100 dark:bg-amber-900 rounded-2xl shadow-md hover:shadow-lg cursor-pointer transition transform hover:-translate-y-1 hover:bg-amber-200 dark:hover:bg-amber-800"
       >
         <h3 className="text-lg font-semibold text-amber-800 dark:text-amber-200 mb-2">
@@ -192,7 +192,7 @@ export default function CoursesDashboard({ departments = [] }: CoursesDashboardP
 
       {/* Grades */}
       <div
-        onClick={() => router.visit(`/programs/${selectedProgram.id}/grades`)}
+        onClick={() => router.visit('/grades')}
         className="group p-6 bg-indigo-100 dark:bg-indigo-900 rounded-2xl shadow-md hover:shadow-lg cursor-pointer transition transform hover:-translate-y-1 hover:bg-indigo-200 dark:hover:bg-indigo-800"
       >
         <h3 className="text-lg font-semibold text-indigo-800 dark:text-indigo-200 mb-2">

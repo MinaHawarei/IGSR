@@ -30,7 +30,7 @@ export default function ExamsIndex() {
             <Head title="Exams" />
             <div className="flex items-center justify-between mb-4">
                 <h1 className="text-xl font-semibold">Exams</h1>
-                <PermissionGate anyPermission="exams.create">
+                <PermissionGate anyPermission="exams.manage">
                     <Link href="/exams/create">
                         <Button>Add Exam</Button>
                     </Link>
@@ -48,8 +48,8 @@ export default function ExamsIndex() {
                         onEdit={() => {}}
                         onDelete={() => {}}
                         viewPermission="exams.view"
-                        editPermission="exams.edit"
-                        deletePermission="exams.delete"
+                        editPermission="exams.manage"
+                        deletePermission="exams.manage"
                     />
                 )}
             />
